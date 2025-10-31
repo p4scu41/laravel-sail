@@ -24,6 +24,7 @@ class BookController extends Controller
     public function store(StoreBookRequest $request)
     {
         $book = Book::create($request->onlyValidated());
+        $book->load('author');
 
         return new BookResource($book);
     }
@@ -33,6 +34,8 @@ class BookController extends Controller
      */
     public function show(Book $book)
     {
+        $book->load('author');
+
         return new BookResource($book);
     }
 
@@ -42,6 +45,7 @@ class BookController extends Controller
     public function update(UpdateBookRequest $request, Book $book)
     {
         $book->update($request->onlyValidated());
+        $book->load('author');
 
         return new BookResource($book);
     }
