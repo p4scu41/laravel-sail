@@ -39,7 +39,7 @@ class BookFactory extends Factory
             'description' => fake()->sentence(),
             'published_at' => fake()->date(),
             'status' => Arr::random(static::$book_statuses),
-            'meta' => json_encode(['pages' => fake()->numberBetween(100, 500)]),
+            'meta' => ['pages' => fake()->numberBetween(100, 500)],
         ];
     }
 

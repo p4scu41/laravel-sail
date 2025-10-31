@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('description');
             $table->date('published_at');
             $table->enum('status', array_column(BookStatus::cases(), 'value'));
-            $table->json('meta');
+            $table->jsonb('meta')->nullable();
             $table->timestamps();
         });
     }
