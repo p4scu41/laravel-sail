@@ -20,8 +20,8 @@ return [
      * them in the index configuration below.
      */
     'default_index_settings' => [
-        //'index' => [],
-        //'analysis' => [],
+        // 'index' => [],
+        // 'analysis' => [],
     ],
 
     /**
@@ -29,7 +29,7 @@ return [
      * of the mapping possibilities can be found in the documentation of Explorer's repository.
      */
     'indexes' => [
-        // \App\Models\Post::class
+        \App\Models\Book::class,
     ],
 
     /**
@@ -43,5 +43,5 @@ return [
      * to a PSR-3 logger. Disabled by default for performance.
      */
     'logging' => env('EXPLORER_ELASTIC_LOGGER_ENABLED', false),
-    'logger' => null,
+    'logger' => 'daily',
 ];
