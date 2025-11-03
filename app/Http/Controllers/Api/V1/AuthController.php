@@ -15,10 +15,10 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'email' => 'required|email',
-            'password' => 'required'
+            'password' => 'required',
         ]);
 
-        if (!Auth::once($validated)) {
+        if (! Auth::once($validated)) {
             throw new AuthenticationException('Invalid credentials.');
         }
 
@@ -26,7 +26,6 @@ class AuthController extends Controller
 
         return ['token' => $token->plainTextToken];
     }
-
 
     public function destroy(User $user)
     {

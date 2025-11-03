@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Enums\BookStatus;
 use App\Models\Author;
-use Database\Seeders\BookSeeder;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Arr;
 
@@ -24,11 +23,11 @@ class BookFactory extends Factory
      */
     public function definition(): array
     {
-        if (!static::$author_ids) {
+        if (! static::$author_ids) {
             static::$author_ids = Author::all('id')->pluck('id')->toArray();
         }
 
-        if (!static::$book_statuses) {
+        if (! static::$book_statuses) {
             static::$book_statuses = array_column(BookStatus::cases(), 'value');
         }
 
@@ -42,6 +41,4 @@ class BookFactory extends Factory
             'meta' => ['pages' => fake()->numberBetween(100, 500)],
         ];
     }
-
-
 }

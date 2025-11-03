@@ -32,9 +32,9 @@ test('index', function () {
                         'id' => $author->id,
                         'name' => $author->name,
                         'bio' => $author->bio,
-                    ]
-                ]
-            ]
+                    ],
+                ],
+            ],
         ]);
 });
 
@@ -86,8 +86,8 @@ test('show', function () {
                     'id' => $author->id,
                     'name' => $author->name,
                     'bio' => $author->bio,
-                ]
-            ]
+                ],
+            ],
         ]);
 });
 

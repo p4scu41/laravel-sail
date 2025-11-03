@@ -17,7 +17,8 @@ class Author extends Model
         'bio',
     ];
 
-    function books(): HasMany {
+    public function books(): HasMany
+    {
         return $this->hasMany(Book::class);
     }
 }

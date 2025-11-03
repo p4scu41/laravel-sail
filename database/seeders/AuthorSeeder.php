@@ -8,6 +8,8 @@ use Illuminate\Database\Seeder;
 
 class AuthorSeeder extends Seeder
 {
+    use WithoutModelEvents;
+
     /**
      * Run the database seeds.
      */
