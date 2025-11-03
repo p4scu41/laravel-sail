@@ -131,6 +131,17 @@ services:
           - sail-elasticsearch:/usr/share/elasticsearch/data
       networks:
           - sail
+    kibana:
+      image: kibana:9.2.0
+      ports:
+        - 5601:5601
+      environment:
+        ELASTICSEARCH_URL: http://elasticsearch:9200
+        ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+      networks:
+        - sail
+      depends_on:
+        - elasticsearch
 
 networks:
     sail:
