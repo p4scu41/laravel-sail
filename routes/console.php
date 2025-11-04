@@ -10,8 +10,8 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('telescope:prune --hours=' . (3 * $HOURS_IN_DAY))->daily();
+Schedule::command('telescope:prune --hours='.(3 * $HOURS_IN_DAY))->daily();
 
-Schedule::command('queue:prune-batches  --hours=' . (3 * $HOURS_IN_DAY))->daily();
+Schedule::command('queue:prune-batches  --hours='.(3 * $HOURS_IN_DAY))->daily();
 
 Schedule::command('horizon:snapshot')->everyFiveMinutes();

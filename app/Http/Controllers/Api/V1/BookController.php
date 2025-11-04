@@ -6,7 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreBookRequest;
 use App\Http\Requests\UpdateBookRequest;
 use App\Http\Resources\BookResource;
+use App\Jobs\BookUpdateStock;
 use App\Models\Book;
+use App\Models\User;
+use App\Notifications\NotifySubscribersNewBook;
+use Illuminate\Support\Facades\Notification;
 
 class BookController extends Controller
 {
@@ -24,7 +28,12 @@ class BookController extends Controller
     public function store(StoreBookRequest $request)
     {
         $book = Book::create($request->onlyValidated());
-        $book->load('author');
+        // makeSearchableUsing will "load" the 'author' first
+        $book->loadMissing('author');
+
+        BookUpdateStock::dispatch($book->id);
+
+        Notification::send(User::query()->inRandomOrder()->first(), new NotifySubscribersNewBook($book->id));
 
         return new BookResource($book);
     }
@@ -45,7 +54,7 @@ class BookController extends Controller
     public function update(UpdateBookRequest $request, Book $book)
     {
         $book->update($request->onlyValidated());
-        $book->load('author');
+        $book->loadMissing('author');
 
         return new BookResource($book);
     }

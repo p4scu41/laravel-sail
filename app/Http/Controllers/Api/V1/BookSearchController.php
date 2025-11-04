@@ -6,7 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\BookResource;
 use App\Models\Book;
 use Illuminate\Http\Request;
-use JeroenG\Explorer\Infrastructure\Scout\ElasticEngine;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Cache;
 
 class BookSearchController extends Controller
 {
@@ -15,10 +16,10 @@ class BookSearchController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $result = BookResource::collection(Book::search($request->input('term'))->paginate());
+        $cache_key = 'books'.Arr::query($request->query());
 
-        \Log::info('Elastic Debug', ElasticEngine::debug()->array());
-
-        return $result;
+        return Cache::remember($cache_key, now()->addMinute(), function () use ($request) {
+            return BookResource::collection(Book::search($request->input('term'))->paginate());
+        });
     }
 }
