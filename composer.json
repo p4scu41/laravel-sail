@@ -14,6 +14,7 @@
         "jeroen-g/explorer": "^4.2",
         "laravel/fortify": "^1.30",
         "laravel/framework": "^12.0",
+        "laravel/horizon": "^5.38",
         "laravel/pulse": "^1.4",
         "laravel/sanctum": "^4.0",
         "laravel/scout": "^10.20",
